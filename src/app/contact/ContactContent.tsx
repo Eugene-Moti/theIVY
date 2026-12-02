@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, Navigation, MessageCircle } from 'lucide-react'
 import { HEAD_OFFICE, FORMER_OFFICE } from '@/data/office'
 import LeadForm from '@/components/shared/LeadForm'
-import { PHONE_RAW, PHONE_PRETTY, waLink } from '@/lib/contact'
+import { PHONE_RAW, PHONE_PRETTY, PHONE2_RAW, PHONE2_PRETTY, waLink, waLink2 } from '@/lib/contact'
 import { trackConversion } from '@/lib/analytics'
 
 export default function ContactContent() {
@@ -79,43 +79,67 @@ export default function ContactContent() {
               </p>
 
               <div className="space-y-6">
-                <motion.a
+                <motion.div
                   initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0 }}
-                  href={`tel:${PHONE_RAW}`}
-                  onClick={() => trackConversion('call', { source: 'contact-page' })}
                   className="flex items-start gap-4 group"
                 >
                   <div className="w-10 h-10 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:bg-gold group-hover:border-gold transition-all duration-300">
                     <Phone size={14} className="text-gold group-hover:text-dark transition-colors" />
                   </div>
-                  <div className="transition-transform duration-300 group-hover:translate-x-1">
+                  <div>
                     <p className="text-dark/35 text-[9px] font-sans tracking-[0.2em] uppercase mb-0.5">Phone</p>
-                    <p className="text-dark text-sm font-sans">{PHONE_PRETTY}</p>
+                    <a
+                      href={`tel:${PHONE_RAW}`}
+                      onClick={() => trackConversion('call', { source: 'contact-page' })}
+                      className="block text-dark text-sm font-sans hover:text-gold-dark transition-colors"
+                    >
+                      {PHONE_PRETTY}
+                    </a>
+                    <a
+                      href={`tel:${PHONE2_RAW}`}
+                      onClick={() => trackConversion('call', { source: 'contact-page' })}
+                      className="block text-dark text-sm font-sans hover:text-gold-dark transition-colors"
+                    >
+                      {PHONE2_PRETTY}
+                    </a>
                   </div>
-                </motion.a>
+                </motion.div>
 
-                <motion.a
+                <motion.div
                   initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.08 }}
-                  href={waLink()}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => trackConversion('whatsapp', { source: 'contact-page' })}
                   className="flex items-start gap-4 group"
                 >
                   <div className="w-10 h-10 border border-gold/30 flex items-center justify-center flex-shrink-0 group-hover:bg-gold group-hover:border-gold transition-all duration-300">
                     <MessageCircle size={14} className="text-gold group-hover:text-dark transition-colors" />
                   </div>
-                  <div className="transition-transform duration-300 group-hover:translate-x-1">
+                  <div>
                     <p className="text-dark/35 text-[9px] font-sans tracking-[0.2em] uppercase mb-0.5">WhatsApp</p>
-                    <p className="text-dark text-sm font-sans">{PHONE_PRETTY}</p>
+                    <a
+                      href={waLink()}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackConversion('whatsapp', { source: 'contact-page' })}
+                      className="block text-dark text-sm font-sans hover:text-gold-dark transition-colors"
+                    >
+                      {PHONE_PRETTY}
+                    </a>
+                    <a
+                      href={waLink2()}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackConversion('whatsapp', { source: 'contact-page' })}
+                      className="block text-dark text-sm font-sans hover:text-gold-dark transition-colors"
+                    >
+                      {PHONE2_PRETTY}
+                    </a>
                   </div>
-                </motion.a>
+                </motion.div>
 
                 <motion.a
                   initial={{ opacity: 0, x: -16 }}

@@ -4,7 +4,7 @@ import { HEAD_OFFICE } from '@/data/office'
 
 export const metadata: Metadata = {
   title: 'Contact Us | The Ivy Group',
-  description: 'Get in touch with The Ivy Group sales team. Call +254 715 266 666, email us, or visit our head office at the Ivy Park Sales Suite, Kirichwa Road, Kilimani (near Yaya Centre), Nairobi.',
+  description: 'Get in touch with The Ivy Group sales team. Call +254 118 266 666, email us, or visit our head office at the Ivy Park Sales Suite, Kirichwa Road, Kilimani (near Yaya Centre), Nairobi.',
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact The Ivy Group | Luxury Real Estate Nairobi',
@@ -17,7 +17,7 @@ const jsonLd = {
   '@type': 'RealEstateAgent',
   name: 'The Ivy Group',
   url: 'https://www.ivygroup.ke',
-  telephone: '+254715266666',
+  telephone: '+254118266666',
   email: 'marketing.ivy-group@rsunproperty.net',
   address: {
     '@type': 'PostalAddress',

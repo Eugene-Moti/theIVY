@@ -16,8 +16,10 @@ import FloatingReserveBar from '@/components/project/FloatingReserveBar'
 import { trackConversion } from '@/lib/analytics'
 import { approxUsd, kesStringToNumber } from '@/lib/currency'
 
-const PHONE_RAW = '+254715266666'
-const PHONE_PRETTY = '+254 715 266 666'
+const PHONE_RAW = '+254118266666'
+const PHONE_PRETTY = '+254 118 266 666'
+const PHONE2_RAW = '+254715266666'
+const PHONE2_PRETTY = '+254 715 266 666'
 
 const fade = {
   initial: { opacity: 0, y: 16 },
@@ -36,6 +38,11 @@ const btnGhostLight =
   'inline-flex items-center gap-2 border border-white/35 text-white px-7 py-3.5 text-[11px] font-sans font-semibold tracking-[0.18em] uppercase hover:bg-white hover:text-dark transition-all duration-300'
 
 function waLink(project: string, unit?: string) {
+  const msg = `Hello, I'm interested in ${unit ? `the ${unit} at ` : ''}${project}. Could you share more details?`
+  return `https://wa.me/254118266666?text=${encodeURIComponent(msg)}`
+}
+
+function waLink2(project: string, unit?: string) {
   const msg = `Hello, I'm interested in ${unit ? `the ${unit} at ` : ''}${project}. Could you share more details?`
   return `https://wa.me/254715266666?text=${encodeURIComponent(msg)}`
 }
@@ -117,6 +124,7 @@ export default function ProjectTemplate({ data }: { data: ProjectData }) {
   const from = priceFrom(data.availableUnits)
   const shortName = data.name.replace(/\s+Residence$/, '')
   const wa = waLink(data.name)
+  const wa2 = waLink2(data.name)
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.locationFull)}`
 
   const planTabs: { label: string; plans: FloorPlan[] }[] = [
@@ -796,8 +804,14 @@ export default function ProjectTemplate({ data }: { data: ProjectData }) {
             <a href={`tel:${PHONE_RAW}`} onClick={() => trackConversion('call', { project: data.name })} className={btnPrimary}>
               <Phone size={13} /> {PHONE_PRETTY}
             </a>
+            <a href={`tel:${PHONE2_RAW}`} onClick={() => trackConversion('call', { project: data.name })} className={btnPrimary}>
+              <Phone size={13} /> {PHONE2_PRETTY}
+            </a>
             <a href={wa} target="_blank" rel="noreferrer" onClick={() => trackConversion('whatsapp', { project: data.name })} className={btnGhost}>
-              <MessageCircle size={13} /> WhatsApp
+              <MessageCircle size={13} /> WhatsApp ({PHONE_PRETTY})
+            </a>
+            <a href={wa2} target="_blank" rel="noreferrer" onClick={() => trackConversion('whatsapp', { project: data.name })} className={btnGhost}>
+              <MessageCircle size={13} /> WhatsApp ({PHONE2_PRETTY})
             </a>
             <button type="button" onClick={() => setBrochureOpen(true)} className={btnGhost}>
               <Download size={13} /> Brochure

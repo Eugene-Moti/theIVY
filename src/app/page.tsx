@@ -15,7 +15,7 @@ const jsonLd = {
   name: 'The Ivy Group',
   alternateName: 'Ivy Group Kenya',
   url: 'https://www.ivygroup.ke',
-  telephone: '+254715266666',
+  telephone: '+254118266666',
   email: 'marketing.ivy-group@rsunproperty.net',
   description: 'Premium luxury residential property developer in Nairobi, Kenya. Building landmark apartment communities in Kileleshwa, Westlands, and Kilimani since 2017.',
   foundingDate: '2017',

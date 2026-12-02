@@ -143,7 +143,7 @@ A: Yes. Our customer care team supports buyers throughout construction, handover
 
 ━━━ CONTACT ━━━
 The Ivy Group Kenya
-Phone / WhatsApp: +254 715 266 666
+Phone / WhatsApp: +254 118 266 666 or +254 715 266 666
 Website: www.ivygroup.ke
 Head Office: Ivy Park Sales Suite, Ivy Park Residence, Kirichwa Road, Kilimani (near Yaya Centre), Nairobi. Open Monday–Saturday, 8am–6pm.
 Blossoms Ivy Residence (Gatundu Road, Kileleshwa) remains open for viewings by appointment.

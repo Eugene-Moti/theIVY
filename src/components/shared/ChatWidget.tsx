@@ -147,13 +147,13 @@ const KB: { keys: string[]; reply: string }[] = [
   { keys: ['service charge', 'maintenance', 'monthly', 'fee', 'charges'], reply: 'Yes, service charges apply in all our developments, covering maintenance of common areas, security, cleaning, lifts, landscaping, and shared amenities. Rates are communicated before handover.' },
   { keys: ['airbnb', 'short term', 'rent out', 'rental', 'invest', 'investment', 'returns', 'yield'], reply: 'All Ivy Group apartments are excellent for rental investment. Our Kileleshwa and Kilimani locations see strong demand from expatriates and professionals. Shall I connect you with a consultant for investment projections?' },
   { keys: ['pet', 'dog', 'cat', 'animal'], reply: 'Pet policies are governed by each development\'s management rules. Please consult our sales team for specific guidance on your chosen development.' },
-  { keys: ['contact', 'phone', 'call', 'whatsapp', 'email', 'reach', 'number', 'speak', 'talk'], reply: 'You can reach The Ivy Group on:\n\n📞 Phone / WhatsApp: +254 715 266 666\n🌐 Website: www.ivygroup.ke\n📍 Head Office: Ivy Park Sales Suite, Kirichwa Road, Kilimani (near Yaya Centre)\n\nOur consultants assist with unit availability, pricing, payment plans, site visits, and mortgage guidance.' },
+  { keys: ['contact', 'phone', 'call', 'whatsapp', 'email', 'reach', 'number', 'speak', 'talk'], reply: 'You can reach The Ivy Group on:\n\n📞 Phone / WhatsApp: +254 118 266 666 or +254 715 266 666\n🌐 Website: www.ivygroup.ke\n📍 Head Office: Ivy Park Sales Suite, Kirichwa Road, Kilimani (near Yaya Centre)\n\nOur consultants assist with unit availability, pricing, payment plans, site visits, and mortgage guidance.' },
   { keys: ['about', 'ivy group', 'who are you', 'developer', 'company', 'background'], reply: 'The Ivy Group Kenya is a premium real estate developer delivering modern luxury residential developments in Nairobi\'s most sought-after neighbourhoods — Ivy Park (Kilimani), Ivy Myst (Kileleshwa), Blossoms Ivy (Kileleshwa), and Luckinn Ivy (Westlands). We guide clients throughout their entire journey, from first enquiry to title ownership.' },
   { keys: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'], reply: 'Hello! Welcome to The Ivy Group. I\'m Ivy, your personal property consultant. How can I assist you today? Feel free to ask about our developments, prices, payment plans, or to book a site visit.' },
-  { keys: ['thank', 'thanks', 'appreciate', 'helpful'], reply: 'You\'re most welcome! It\'s a pleasure assisting you. Feel free to reach out any time on +254 715 266 666 or WhatsApp. Have a wonderful day!' },
+  { keys: ['thank', 'thanks', 'appreciate', 'helpful'], reply: 'You\'re most welcome! It\'s a pleasure assisting you. Feel free to reach out any time on +254 118 266 666 or +254 715 266 666, by call or WhatsApp. Have a wonderful day!' },
 ]
 
-const FALLBACK = "Thank you for your enquiry. For the most accurate information, I'd recommend speaking directly with our sales team — available on +254 715 266 666 (call or WhatsApp)."
+const FALLBACK = "Thank you for your enquiry. For the most accurate information, I'd recommend speaking directly with our sales team — available on +254 118 266 666 or +254 715 266 666 (call or WhatsApp)."
 
 function getReply(text: string): string {
   const q = text.toLowerCase()

@@ -160,7 +160,10 @@ export default function Footer() {
             <ul className="space-y-5 text-xs font-sans">
               <li>
                 <p className="text-white/25 text-[9px] tracking-[0.18em] uppercase mb-1">Phone &amp; WhatsApp</p>
-                <TrackedLink kind="call" href="tel:+254715266666" extra={{ source: 'footer' }} className="text-white/50 hover:text-gold transition-colors duration-300">
+                <TrackedLink kind="call" href="tel:+254118266666" extra={{ source: 'footer' }} className="block text-white/50 hover:text-gold transition-colors duration-300">
+                  +254 118 266 666
+                </TrackedLink>
+                <TrackedLink kind="call" href="tel:+254715266666" extra={{ source: 'footer' }} className="block text-white/50 hover:text-gold transition-colors duration-300">
                   +254 715 266 666
                 </TrackedLink>
               </li>

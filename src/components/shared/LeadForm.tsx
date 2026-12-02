@@ -220,7 +220,7 @@ export default function LeadForm({
       if (!res.ok) throw new Error('failed')
     } catch {
       setStatus('idle')
-      setError('Something went wrong sending your enquiry. Please call us on +254 715 266 666.')
+      setError('Something went wrong sending your enquiry. Please call us on +254 118 266 666 or +254 715 266 666.')
       return
     }
     setStatus('success')
