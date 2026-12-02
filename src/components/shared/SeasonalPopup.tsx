@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -18,7 +18,7 @@ const SLIDES = [
     eyebrow: 'Christmas Offer',
     heading: 'KES 1,000,000 Off Any Unit',
     body: 'Take KES 1,000,000 off the price of any unit at Ivy Park Residence this Christmas. Cash payment only — offer ends 25th December 2026.',
-    image: ivyPark.heroImage,
+    image: ivyPark.exteriorImages[0],
     ctaLabel: 'View Ivy Park Residence',
     ctaHref: '/ivy-park',
   },
@@ -40,51 +40,58 @@ const SLIDES = [
   },
 ]
 
-// Stored per browser, not per server — shown once per visit, rotating to the
-// next slide on the next visit so repeat visitors see all three in turn
-// instead of just the first one forever.
-const SESSION_KEY = 'ivy-seasonal-popup-shown'
-const ROTATION_KEY = 'ivy-seasonal-popup-idx'
+// All 3 slides cycle through in a single visit: the first appears after
+// SHOW_DELAY_MS, each stays up for AUTO_CLOSE_MS if not dismissed sooner,
+// then CYCLE_GAP_MS later the next one appears — until all 3 have shown,
+// then it stops for the rest of the visit (root layout persists across
+// route changes in the app router, so this keeps counting across page
+// navigations rather than restarting on each one).
 const SHOW_DELAY_MS = 7000
+const AUTO_CLOSE_MS = 10000
+const CYCLE_GAP_MS = 18000
 
 export default function SeasonalPopup() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [slide, setSlide] = useState(0)
+  const nextIdxRef = useRef(0)
+  const timerRef = useRef<ReturnType<typeof setTimeout>>()
 
-  useEffect(() => {
-    if (!CHRISTMAS_MODE) return
-    if (pathname?.startsWith('/admin')) return
-
-    let alreadyShown = false
-    try {
-      alreadyShown = sessionStorage.getItem(SESSION_KEY) === '1'
-    } catch { /* storage unavailable — fall through and show anyway */ }
-    if (alreadyShown) return
-
-    const timer = setTimeout(() => {
-      let idx = 0
-      try {
-        idx = Number(localStorage.getItem(ROTATION_KEY) || '0') % SLIDES.length
-        localStorage.setItem(ROTATION_KEY, String((idx + 1) % SLIDES.length))
-        sessionStorage.setItem(SESSION_KEY, '1')
-      } catch { /* storage unavailable — still show, just won't rotate/remember */ }
+  const scheduleNext = useCallback((delay: number) => {
+    clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => {
+      const idx = nextIdxRef.current
+      if (idx >= SLIDES.length) return
+      nextIdxRef.current = idx + 1
       setSlide(idx)
       setOpen(true)
-    }, SHOW_DELAY_MS)
+    }, delay)
+  }, [])
 
-    return () => clearTimeout(timer)
-    // Intentionally only re-arms if the route changes away from /admin —
-    // not on every pathname change, to avoid re-triggering mid-visit.
+  const close = useCallback(() => {
+    setOpen(false)
+    if (nextIdxRef.current < SLIDES.length) scheduleNext(CYCLE_GAP_MS)
+  }, [scheduleNext])
+
+  useEffect(() => {
+    if (!CHRISTMAS_MODE || pathname?.startsWith('/admin')) return
+    scheduleNext(SHOW_DELAY_MS)
+    return () => clearTimeout(timerRef.current)
+    // Runs once on mount only — this component lives in the root layout and
+    // isn't remounted by client-side route changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+    const autoClose = setTimeout(close, AUTO_CLOSE_MS)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      clearTimeout(autoClose)
+    }
+  }, [open, close])
 
   if (!CHRISTMAS_MODE) return null
 
@@ -97,7 +104,7 @@ export default function SeasonalPopup() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={() => setOpen(false)}
+          onClick={close}
           className="fixed inset-0 z-[80] bg-dark/70 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
@@ -112,7 +119,7 @@ export default function SeasonalPopup() {
           >
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-label="Close"
               className="absolute top-4 right-4 z-10 text-white/80 hover:text-white transition-colors"
             >
@@ -136,7 +143,7 @@ export default function SeasonalPopup() {
               </p>
               <Link
                 href={s.ctaHref}
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className="inline-flex items-center gap-2 bg-dark text-white px-7 py-3.5 text-[11px] font-sans font-semibold tracking-[0.18em] uppercase hover:bg-gold-dark transition-colors duration-300"
               >
                 {s.ctaLabel} <ArrowRight size={13} />

@@ -23,7 +23,7 @@ export default function SnowfallEffect() {
   )
 
   return (
-    <div className="fixed inset-0 z-[60] overflow-hidden" aria-hidden="true">
+    <div className="fixed inset-0 z-[60] overflow-hidden pointer-events-none" aria-hidden="true">
       {flakes.map((f) => (
         <span
           key={f.id}
