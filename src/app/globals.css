@@ -80,3 +80,28 @@
 }
 .legal-prose th { background: #f5f6f2; font-weight: 500; color: #17191b; white-space: nowrap; }
 .legal-prose .note { color: #8a7449; font-style: italic; }
+
+/* ── Seasonal (Christmas) ─────────────────────────────────────────────── */
+@keyframes snow-fall {
+  from { transform: translateY(-10vh) translateX(0); }
+  to { transform: translateY(110vh) translateX(var(--drift, 20px)); }
+}
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.twinkle-light {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowflake, .twinkle-light { animation: none !important; }
+}

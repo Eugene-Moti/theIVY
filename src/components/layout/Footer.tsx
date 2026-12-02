@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { HEAD_OFFICE, FORMER_OFFICE } from '@/data/office'
 import TrackedLink from '@/components/shared/TrackedLink'
+import { CHRISTMAS_MODE } from '@/lib/seasonal'
 
 const developments = [
   { label: 'Blossoms Ivy Residence', href: '/blossom-ivy' },
@@ -60,6 +61,22 @@ export default function Footer() {
 
   return (
     <footer className="bg-dark text-white">
+
+      {/* Seasonal string lights */}
+      {CHRISTMAS_MODE && (
+        <div className="flex justify-center gap-5 sm:gap-7 pt-6 overflow-hidden" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <span
+              key={i}
+              className="twinkle-light w-1.5 h-1.5 rounded-full flex-shrink-0"
+              style={{
+                backgroundColor: i % 3 === 0 ? '#C9A84C' : '#ffffff',
+                animationDelay: `${(i % 6) * 0.35}s`,
+              }}
+            />
+          ))}
+        </div>
+      )}
 
       {/* Main grid */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-16 lg:pt-20 pb-12">
@@ -143,8 +160,8 @@ export default function Footer() {
             <ul className="space-y-5 text-xs font-sans">
               <li>
                 <p className="text-white/25 text-[9px] tracking-[0.18em] uppercase mb-1">Phone &amp; WhatsApp</p>
-                <TrackedLink kind="call" href="tel:+254118266666" extra={{ source: 'footer' }} className="text-white/50 hover:text-gold transition-colors duration-300">
-                  +254 118 266 666
+                <TrackedLink kind="call" href="tel:+254715266666" extra={{ source: 'footer' }} className="text-white/50 hover:text-gold transition-colors duration-300">
+                  +254 715 266 666
                 </TrackedLink>
               </li>
               <li>
@@ -188,6 +205,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-white/25 text-[11px] font-sans">
             &copy; {year} The Ivy Group. All rights reserved.
+            {CHRISTMAS_MODE && <span className="text-gold/50"> · Happy Holidays from The Ivy Group</span>}
           </p>
           <div className="flex items-center gap-5 text-[11px] font-sans">
             <Link href="/privacy" className="text-white/30 hover:text-gold transition-colors duration-300">

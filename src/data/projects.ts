@@ -365,6 +365,7 @@ export const projects: ProjectData[] = [
     parking: 'Ground Floor + 2 Basement Levels',
     completion: 'December 2028',
     statusLabel: 'EARLY BIRD',
+    specialOffer: 'Christmas Offer — KES 1,000,000 off any unit. Cash payment only. Offer ends 25th December 2026.',
     heroImage: p('/IVY PARK RESIDENCE Assests/EXTERIORS/251118_D01_Droneview-Sunset_Ivy Park.jpg'),
     heroVideo: p('/Ivy Myst Assets/New Renders/IVY PARK WIDE_squished.mp4'),
     exteriorImages: [

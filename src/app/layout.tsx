@@ -1,12 +1,18 @@
 import type { Metadata } from 'next'
 import { Jost, IBM_Plex_Sans } from 'next/font/google'
 import Script from 'next/script'
+import dynamic from 'next/dynamic'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/shared/WhatsAppButton'
 import ChatWidget from '@/components/shared/ChatWidget'
 import AttributionCapture from '@/components/shared/AttributionCapture'
+import SeasonalPopup from '@/components/shared/SeasonalPopup'
+import { CHRISTMAS_MODE } from '@/lib/seasonal'
+
+// Randomised per flake — loaded client-only so there's nothing to hydrate.
+const SnowfallEffect = dynamic(() => import('@/components/shared/SnowfallEffect'), { ssr: false })
 
 // Display — Jost: a geometric sans in the Futura lineage. Quiet, architectural,
 // upmarket; set light-to-medium at large sizes for the development titles.
@@ -79,11 +85,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
         <AttributionCapture />
+        {CHRISTMAS_MODE && <SnowfallEffect />}
         <Navbar />
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
         <ChatWidget />
+        <SeasonalPopup />
       </body>
     </html>
   )

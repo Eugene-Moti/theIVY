@@ -16,8 +16,8 @@ import FloatingReserveBar from '@/components/project/FloatingReserveBar'
 import { trackConversion } from '@/lib/analytics'
 import { approxUsd, kesStringToNumber } from '@/lib/currency'
 
-const PHONE_RAW = '+254118266666'
-const PHONE_PRETTY = '+254 118 266 666'
+const PHONE_RAW = '+254715266666'
+const PHONE_PRETTY = '+254 715 266 666'
 
 const fade = {
   initial: { opacity: 0, y: 16 },
@@ -37,7 +37,7 @@ const btnGhostLight =
 
 function waLink(project: string, unit?: string) {
   const msg = `Hello, I'm interested in ${unit ? `the ${unit} at ` : ''}${project}. Could you share more details?`
-  return `https://wa.me/254118266666?text=${encodeURIComponent(msg)}`
+  return `https://wa.me/254715266666?text=${encodeURIComponent(msg)}`
 }
 
 function priceFrom(units: ProjectUnit[]): { label: string; usd: string } | null {
@@ -254,6 +254,17 @@ export default function ProjectTemplate({ data }: { data: ProjectData }) {
           </div>
         </div>
       </section>
+
+      {/* ─────────────── SPECIAL OFFER ─────────────── */}
+      {data.specialOffer && (
+        <section className="bg-gold-dark">
+          <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4">
+            <p className="text-white text-[12px] sm:text-sm font-sans font-semibold text-center tracking-wide">
+              🎄 {data.specialOffer}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* ─────────────── OVERVIEW ─────────────── */}
       <section className="bg-white py-20 lg:py-28">

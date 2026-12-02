@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, Navigation, MessageCircle } from 'lucide-react'
 import { HEAD_OFFICE, FORMER_OFFICE } from '@/data/office'
 import LeadForm from '@/components/shared/LeadForm'
-import { PHONE_RAW, waLink } from '@/lib/contact'
+import { PHONE_RAW, PHONE_PRETTY, waLink } from '@/lib/contact'
 import { trackConversion } from '@/lib/analytics'
 
 export default function ContactContent() {
@@ -93,7 +93,7 @@ export default function ContactContent() {
                   </div>
                   <div className="transition-transform duration-300 group-hover:translate-x-1">
                     <p className="text-dark/35 text-[9px] font-sans tracking-[0.2em] uppercase mb-0.5">Phone</p>
-                    <p className="text-dark text-sm font-sans">+254 118 266 666</p>
+                    <p className="text-dark text-sm font-sans">{PHONE_PRETTY}</p>
                   </div>
                 </motion.a>
 
@@ -113,7 +113,7 @@ export default function ContactContent() {
                   </div>
                   <div className="transition-transform duration-300 group-hover:translate-x-1">
                     <p className="text-dark/35 text-[9px] font-sans tracking-[0.2em] uppercase mb-0.5">WhatsApp</p>
-                    <p className="text-dark text-sm font-sans">+254 118 266 666</p>
+                    <p className="text-dark text-sm font-sans">{PHONE_PRETTY}</p>
                   </div>
                 </motion.a>
 
