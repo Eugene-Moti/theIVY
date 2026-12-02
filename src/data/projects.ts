@@ -464,6 +464,18 @@ export const projects: ProjectData[] = [
       { src: p('/IVY PARK RESIDENCE Assests/INTERIOR/enhanced_Living_.png'), label: 'Living Space', category: 'Interiors', description: 'Generously proportioned living areas with premium finishes and natural light, designed for contemporary family life.' },
       { src: p('/IVY PARK RESIDENCE Assests/INTERIOR/Bedroom_1.png'), label: 'Master Bedroom', category: 'Interiors', description: 'Thoughtfully designed bedrooms delivering the quality and finish that define every residence at Ivy Park.' },
     ],
+    floorPlanOverview: { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/Floor Plan Block - A,B & C.jpeg'), label: 'Full Floor Plan — Blocks A, B & C' },
+    floorPlanGroups: [
+      { label: 'Block A', plans: [
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/Floor Plan Block - A.jpeg'), label: 'Block A — Floor Plan' },
+      ]},
+      { label: 'Block B', plans: [
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/Floor Plan Block - B.jpeg'), label: 'Block B — Floor Plan' },
+      ]},
+      { label: 'Block C', plans: [
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/Floor Plan Block - C.jpeg'), label: 'Block C — Floor Plan' },
+      ]},
+    ],
   },
 
   /* ─────────────────────── IVY MYST ─────────────────────── */
