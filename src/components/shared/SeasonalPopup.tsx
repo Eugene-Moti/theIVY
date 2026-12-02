@@ -9,7 +9,6 @@ import { X, ArrowRight, Sparkles } from 'lucide-react'
 import { getProject } from '@/data/projects'
 import { CHRISTMAS_MODE } from '@/lib/seasonal'
 
-const ivyPark = getProject('ivy-park')!
 const blossomIvy = getProject('blossom-ivy')!
 const luckinnIvy = getProject('luckinn-ivy')!
 
@@ -18,7 +17,7 @@ const SLIDES = [
     eyebrow: 'Christmas Offer',
     heading: 'KES 1,000,000 Off Any Unit',
     body: 'Take KES 1,000,000 off the price of any unit at Ivy Park Residence this Christmas. Cash payment only — offer ends 25th December 2026.',
-    image: ivyPark.exteriorImages[0],
+    image: encodeURI('/IVY PARK RESIDENCE Assests/AMENITIES/ROOFTOP/251027_FINAL_Second Floor_View 3_BBQ_IVY PARK.jpg'),
     ctaLabel: 'View Ivy Park Residence',
     ctaHref: '/ivy-park',
   },
