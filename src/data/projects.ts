@@ -475,6 +475,25 @@ export const projects: ProjectData[] = [
       { label: 'Block C', plans: [
         { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/Floor Plan Block - C.jpeg'), label: 'Block C — Floor Plan' },
       ]},
+      { label: '1 Bedroom', plans: [
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/1BEDROOM 62SQM.jpeg'), label: '1 Bedroom — 62 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/1BEDROOM 66SQM.jpeg'), label: '1 Bedroom — 66 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/1BEDROOM 67SQM.jpeg'), label: '1 Bedroom — 67 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/1BEDROOM 69SQM.jpeg'), label: '1 Bedroom — 69 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/1BEDROOM 73SQ.jpeg'), label: '1 Bedroom — 73 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/1BEDROOM 76SQM.jpeg'), label: '1 Bedroom — 76 SQM' },
+      ]},
+      { label: '2 Bedroom', plans: [
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/2BEDROOM 98SQM.jpeg'), label: '2 Bedroom — 98 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/2BEDROOM 110SQM.jpeg'), label: '2 Bedroom — 110 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/2BEDROOM 114SQM.jpeg'), label: '2 Bedroom — 114 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/2BEDROOM 115SQM.jpeg'), label: '2 Bedroom — 115 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/2BR+DSQ 108SQM.jpeg'), label: '2 Bedroom + DSQ — 108 SQM' },
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/2BR+DSQ 128SQM.jpeg'), label: '2 Bedroom + DSQ — 128 SQM' },
+      ]},
+      { label: '3 Bedroom + DSQ', plans: [
+        { src: p('/IVY PARK RESIDENCE Assests/Ivypark Floor plans/3BR +DSQ 142SQM.jpeg'), label: '3 Bedroom + DSQ — 142 SQM' },
+      ]},
     ],
   },
 
